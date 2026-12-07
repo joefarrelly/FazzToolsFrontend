@@ -23,7 +23,7 @@ function AltTableRowData({ alt, fullalt, page }: AltTableRowDataProps) {
         <td className={tdBase}>
           <Link
             className={linkCls}
-            to={`/gear/${String(fullalt[0]).toLowerCase()}/${String(fullalt[1]).toLowerCase().replace("'", '')}`}
+            to={`/gear/${String(fullalt[0]).toLowerCase()}/${String(fullalt[1]).toLowerCase().replaceAll("'", '')}`}
           >
             {alt}
           </Link>
