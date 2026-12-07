@@ -13,8 +13,8 @@ The companion backend lives at [FazzToolsAPI](../FazzToolsAPI).
 
 ## Stack
 
-- React 18, Create React App
-- React Router v6
+- React 18, Vite, Vitest
+- React Router v7
 - React Bootstrap
 - Docker Compose (for local dev)
 
@@ -35,14 +35,14 @@ docker compose up
 Or run directly:
 
 ```bash
-npm start
+npm run dev
 ```
 
 Dev server runs at `http://localhost:3000`.
 
 ## Environment / API config
 
-API URLs are configured in `src/Constants.js`. The `config` object automatically switches between dev (`localhost`) and prod (`fazztoolsapi.ddns.net`) based on `NODE_ENV` — no `.env` file needed.
+`src/Constants.ts` reads `REACT_APP_API_URL` and `REACT_APP_REDIRECT_URL`, falling back to `localhost` for local dev. `REACT_APP_BLIZZ_CLIENT_ID` comes from `.env` (see `.env.example`). Production builds fail if any of the three is missing.
 
 ## Authentication
 
@@ -56,10 +56,9 @@ Uses Blizzard OAuth (EU region):
 ## Commands
 
 ```bash
-npm start                         # dev server at http://localhost:3000
-npm run build                     # production build
-npm test                          # run tests (watch mode)
-npm test -- --watchAll=false      # run tests once
+npm run dev      # dev server at http://localhost:3000
+npm run build    # type-check + production build to dist/ (fails if a REACT_APP_* var is missing)
+npm test         # run tests once (Vitest)
 ```
 
 ## Branch flow

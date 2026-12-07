@@ -2,10 +2,10 @@ import { render, screen } from '@testing-library/react';
 import axios from 'axios';
 import App from './App';
 
-jest.mock('axios');
-jest.mock('cookies', () => ({ cookies: { get: jest.fn(() => null), set: jest.fn() } }));
+vi.mock('axios');
+vi.mock('cookies', () => ({ cookies: { get: vi.fn(() => null), set: vi.fn() } }));
 
-const mockedAxios = jest.mocked(axios);
+const mockedAxios = vi.mocked(axios);
 
 test('renders brand heading', async () => {
   mockedAxios.get.mockResolvedValue({ data: [] });

@@ -1,17 +1,21 @@
 import { render, screen } from '@testing-library/react';
+import type { MockInstance } from 'vitest';
 import ErrorBoundary from './ErrorBoundary';
 
 function ThrowingComponent(): never {
   throw new Error('boom');
 }
 
-let consoleSpy: jest.SpyInstance<void, Parameters<typeof console.error>>;
+let consoleSpy: MockInstance<typeof console.error>;
+const suppressJsdomErrorReport = (event: ErrorEvent) => event.preventDefault();
 
 beforeEach(() => {
-  consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+  consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+  window.addEventListener('error', suppressJsdomErrorReport);
 });
 afterEach(() => {
   consoleSpy.mockRestore();
+  window.removeEventListener('error', suppressJsdomErrorReport);
 });
 
 test('renders children normally', () => {
