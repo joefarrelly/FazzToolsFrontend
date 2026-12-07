@@ -5,15 +5,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm start        # dev server at http://localhost:3000
-npm run build    # production build
-npm test         # run tests (watch mode)
-npm test -- --watchAll=false  # run tests once
+npm run dev      # dev server at http://localhost:3000
+npm run build    # type-check + production build to dist/ (fails if a REACT_APP_* var is missing)
+npm test         # run tests once (Vitest)
 ```
 
 ## Architecture
 
-This is a Create React App (React 18) single-page application styled with Tailwind CSS (v3).
+This is a Vite (React 18) single-page application styled with Tailwind CSS (v3).
 
 ### File structure
 
@@ -60,11 +59,11 @@ Absolute imports are configured via `baseUrl: "src"` in `tsconfig.json`, so impo
 
 **`src/cookies.ts`** — exports a single shared `cookies` instance used across all components that need auth state.
 
-**`src/Constants.ts`** — exports a `config` object with `config.url.API_URL` and `config.url.REDIRECT_URL` that automatically switch between dev (`localhost`) and prod (`fazztoolsapi.ddns.net`) based on `NODE_ENV`.
+**`src/Constants.ts`** — exports a `config` object with `config.url.API_URL` and `config.url.REDIRECT_URL` read from `import.meta.env`, falling back to `localhost` for local dev.
 
 **`src/types.ts`** — shared TypeScript types: `AltRow` (`(string | number)[]`), `PageType`, `MountItem`, `PetItem`, `CollectionData`, `RecipeData`, etc.
 
-**Environment variables** — copy `.env.example` to `.env` and fill in values before running locally:
+**Environment variables** — read via `import.meta.env`; Vite's `envPrefix` is `REACT_APP_` so names match the build args in apps-config and the server's `.env`. Copy `.env.example` to `.env` and fill in values before running locally:
 - `REACT_APP_API_URL` — backend base URL (defaults to `http://localhost:8000`)
 - `REACT_APP_REDIRECT_URL` — OAuth redirect URI (defaults to `http://localhost:3000/redirect/`)
 - `REACT_APP_BLIZZ_CLIENT_ID` — Blizzard OAuth client ID (no default; required for auth)
@@ -77,7 +76,7 @@ Absolute imports are configured via `baseUrl: "src"` in `tsconfig.json`, so impo
 
 `axios.defaults.withCredentials = true` is set globally in `src/index.tsx`.
 
-**Routing** uses React Router v6 (`BrowserRouter` + `Routes`). Detail views use URL params (e.g. `/gear/:alt/:realm`, `/alt/:alt/:realm`) accessed via `useParams`. The `public/_redirects` file handles Netlify SPA routing so all paths serve `index.html`.
+**Routing** uses React Router v7 (`BrowserRouter` + `Routes`). Detail views use URL params (e.g. `/gear/:alt/:realm`, `/alt/:alt/:realm`) accessed via `useParams`. `nginx.conf` serves `index.html` for all paths.
 
 **Page layout pattern**: every page uses `<PageLayout title="...">` which renders `<Header />` (a single top nav bar — brand, `<MenuBar />` nav links, and Update controls all in one row, modelled on a sibling project's `renegades-bot/web/templates/base.html`) + a centered `max-w-7xl` main content area. `MenuBar` conditionally shows authenticated links based on whether the `userid` cookie exists, and underlines the active tab via `useLocation()`. `AltDetail` has no nav link — it's only reachable by clicking an alt name on the Account page.
 

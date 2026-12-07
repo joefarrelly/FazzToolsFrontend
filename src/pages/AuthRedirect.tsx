@@ -17,7 +17,7 @@ function AuthRedirect() {
         const response = await axios.post(config.url.API_URL + '/api/custom/bnetlogin/', {
           state: query.get('state'),
           code: query.get('code'),
-          client_id: process.env.REACT_APP_BLIZZ_CLIENT_ID,
+          client_id: import.meta.env.REACT_APP_BLIZZ_CLIENT_ID,
         });
         if (cancelled) return;
         if (!response.data?.user) {

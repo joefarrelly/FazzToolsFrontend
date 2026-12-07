@@ -3,10 +3,10 @@ import { MemoryRouter } from 'react-router-dom';
 import axios from 'axios';
 import Account from './Account';
 
-jest.mock('axios');
-jest.mock('cookies', () => ({ cookies: { get: jest.fn(() => 'user123'), set: jest.fn() } }));
+vi.mock('axios');
+vi.mock('cookies', () => ({ cookies: { get: vi.fn(() => 'user123'), set: vi.fn() } }));
 
-const mockedAxios = jest.mocked(axios);
+const mockedAxios = vi.mocked(axios);
 
 function renderAccount() {
   return render(

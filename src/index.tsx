@@ -2,7 +2,6 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
-import reportWebVitals from './reportWebVitals';
 import $ from 'jquery';
 import axios from 'axios';
 
@@ -15,8 +14,6 @@ root.render(
     <App />
   </React.StrictMode>
 );
-
-reportWebVitals();
 
 $(document).ready(function () {
   $('th').each(function (col) {

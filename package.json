@@ -3,73 +3,43 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.1.0",
-    "@testing-library/user-event": "^14.5.2",
     "axios": "^1.22.0",
     "jquery": "^3.7.1",
     "react": "^18.3.1",
     "react-bootstrap": "^2.10.7",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.18.7",
-    "react-scripts": "5.0.1",
-    "universal-cookie": "^7.2.2",
-    "web-vitals": "^4.2.4"
+    "universal-cookie": "^7.2.2"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
     "lint": "oxlint src",
     "format": "prettier --write src",
     "format:check": "prettier --check src"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
     "@types/jquery": "^4.0.1",
     "@types/node": "^26.0.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "6.3.0",
     "autoprefixer": "^10.5.0",
+    "jsdom": "31.0.1",
     "oxlint": "^1.65.0",
     "postcss": "^8.5.34",
     "prettier": "^3.8.3",
     "tailwindcss": "^3.4.19",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
   },
-  "overrides": {
-    "websocket-driver": "^0.8.3",
-    "serialize-javascript": "^7.1.5",
-    "underscore": "^1.13.8",
-    "qs": "^6.17.1",
-    "uuid": "^11.1.1",
-    "nth-check": "^2.1.1",
-    "resolve-url-loader": {
-      "postcss": "^8.5.23"
-    }
-  },
-  "jest": {
-    "moduleNameMapper": {
-      "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js"
-    }
-  }
+  "overrides": {},
+  "type": "module"
 }
